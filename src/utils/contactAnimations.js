@@ -12,7 +12,12 @@ gsap.registerPlugin(ScrollTrigger);
 // ============================================================
 
 export const initContactAnimations = (contactRef) => {
-    const ctx = gsap.context(() => {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) {
+    return gsap.context(() => {}, contactRef);
+  }
+
+  const ctx = gsap.context(() => {
 
         // ----------------------------------------------------------
         // 1. Animasi Teks Kontak (Fade Up + Stagger)

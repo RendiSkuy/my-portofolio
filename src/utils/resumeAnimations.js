@@ -24,6 +24,11 @@ gsap.registerPlugin(ScrollTrigger);
 //   resumeRef - ref ke container utama <div ref={resumeRef}>
 // ----------------------------------------------------------
 export const initResumeAnimations = (resumeRef) => {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) {
+    return gsap.context(() => {}, resumeRef);
+  }
+
   const ctx = gsap.context(() => {
 
     // ----------------------------------------------------------

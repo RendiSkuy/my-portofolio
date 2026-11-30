@@ -24,6 +24,11 @@ gsap.registerPlugin(ScrollTrigger);
 //   aboutRef - ref ke container utama <div ref={aboutRef}>
 // ----------------------------------------------------------
 export const initAboutAnimations = (aboutRef) => {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) {
+    return gsap.context(() => {}, aboutRef);
+  }
+
   const ctx = gsap.context(() => {
 
     // ----------------------------------------------------------

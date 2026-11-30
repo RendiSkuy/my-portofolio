@@ -1,196 +1,202 @@
-import React, { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import { Link } from "react-router-dom";
+import React, { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { useGSAP } from '@gsap/react';
+import Typewriter from 'typewriter-effect';
+import {
+  FaFolder,
+  FaUser,
+  FaThLarge,
+  FaArrowRight,
+  FaServer,
+} from 'react-icons/fa';
+import {
+  SiNodedotjs,
+  SiExpress,
+  SiLaravel,
+  SiFlutter,
+  SiDart,
+  SiFirebase,
+  SiPostgresql,
+  SiMysql,
+  SiPrisma,
+  SiGithub,
+  SiPostman,
+  SiN8N,
+} from 'react-icons/si';
+import { VscVscode } from 'react-icons/vsc';
 
-// Import Fungsi Animasi
-import { initHomeAnimations } from "../utils/homeAnimations";
+import { initHomeAnimations } from '../utils/homeAnimations';
 
-// Import foto profil
-import profileImg from "../assets/rendi.jpeg";
-import projectImg from "../assets/semua-project.jpg";
-import Typewriter from "typewriter-effect";
+const skillsList = [
+  { name: 'Node.js', icon: <SiNodedotjs className="text-[#339933]" /> },
+  { name: 'Express.js', icon: <SiExpress className="text-gray-800 dark:text-gray-200" /> },
+  { name: 'Laravel', icon: <SiLaravel className="text-[#FF2D20]" /> },
+  { name: 'REST API', icon: <FaServer className="text-blue-500" /> },
+  { name: 'Flutter', icon: <SiFlutter className="text-[#02569B]" /> },
+  { name: 'Dart', icon: <SiDart className="text-[#0175C2]" /> },
+  { name: 'Firebase', icon: <SiFirebase className="text-[#FFCA28]" /> },
+  { name: 'PostgreSQL', icon: <SiPostgresql className="text-[#4169E1]" /> },
+  { name: 'MySQL', icon: <SiMysql className="text-[#4479A1]" /> },
+  { name: 'Prisma ORM', icon: <SiPrisma className="text-gray-800 dark:text-gray-200" /> },
+  { name: 'Git & GitHub', icon: <SiGithub className="text-gray-900 dark:text-white" /> },
+  { name: 'Postman', icon: <SiPostman className="text-[#FF6C37]" /> },
+  { name: 'n8n', icon: <SiN8N className="text-[#FF6D5B]" /> },
+  { name: 'VS Code', icon: <VscVscode className="text-[#007ACC]" /> },
+];
+
+const journeyCards = [
+  {
+    to: '/projects',
+    icon: <FaFolder className="text-blue-500 text-2xl" />,
+    title: 'Projects',
+    description: 'Lihat berbagai proyek aplikasi mobile, sistem informasi, dan backend yang telah saya kembangkan.',
+  },
+  {
+    to: '/about',
+    icon: <FaUser className="text-emerald-500 text-2xl" />,
+    title: 'About Me',
+    description: 'Perjalanan di dunia teknologi, latar belakang pendidikan, dan kompetensi profesional saya.',
+  },
+  {
+    to: '/dashboard',
+    icon: <FaThLarge className="text-purple-500 text-2xl" />,
+    title: 'Dashboard & Skills',
+    description: 'Rangkuman menyeluruh keahlian teknis dan linimasa pengalaman kerja serta proyek.',
+  },
+];
 
 const Home = () => {
   const homeRef = useRef(null);
-  const photoRef = useRef(null);
 
   useGSAP(
     () => {
-      const ctx = initHomeAnimations(homeRef, photoRef);
+      const ctx = initHomeAnimations(homeRef);
       return () => ctx.revert();
     },
     { scope: homeRef },
   );
 
   return (
-    <div ref={homeRef} className="w-full overflow-x-hidden pt-24">
-      {/* SECTION 1: HERO */}
-      <section
-        className="min-h-[calc(100vh-6rem)] flex items-center justify-center bg-gray-50 dark:bg-gray-950 px-6 py-10"
-      >
-        <div className="max-w-6xl mx-auto flex flex-col-reverse md:flex-row items-center justify-between gap-12 w-full">
-          <div className="w-full md:w-1/2 text-center md:text-left z-10">
-            <p className="home-text text-blue-600 dark:text-blue-400 font-semibold mb-4 tracking-wide text-lg uppercase">
-              Halo, perkenalkan saya
-            </p>
-            <h1 className="home-text text-4xl sm:text-5xl md:text-7xl font-extrabold text-gray-900 dark:text-white mb-2 leading-tight">
-              Rendi Ripaldi
-            </h1>
+    <div ref={homeRef} className="space-y-16">
+      {/* ===== HERO SECTION ===== */}
+      <section className="pt-4 md:pt-8">
+        <span className="home-anim inline-block text-xs md:text-sm font-semibold tracking-wider text-blue-600 dark:text-blue-400 uppercase mb-3">
+          Hi, I&apos;m
+        </span>
 
-            {/* ANIMASI TEKS BERGANTI */}
-            <div className="home-text text-2xl sm:text-3xl md:text-4xl font-bold text-blue-600 mb-6 h-[40px] md:h-[60px]">
-              <Typewriter
-                options={{
-                  strings: [
-                    "Backend Developer",
-                    "Fullstack Developer",
-                    "Flutter Developer",
-                  ],
-                  autoStart: true,
-                  loop: true,
-                  delay: 75,
-                  deleteSpeed: 50,
-                }}
-              />
-            </div>
+        <h1 className="home-anim text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 dark:text-[#f5f5f5] tracking-tight leading-tight mb-3">
+          Rendi Ripaldi
+        </h1>
 
-            <p className="home-text text-lg md:text-xl text-gray-600 dark:text-gray-300 mb-10 leading-relaxed">
-              Fresh graduate D3 Teknik Informatika (IPK 3,6/4,00) dengan pengalaman magang backend serta proyek aplikasi backend dan mobile.
-            </p>
+        {/* Typewriter role */}
+        <div className="home-anim text-2xl sm:text-3xl font-bold text-blue-600 dark:text-blue-400 mb-6 h-10">
+          <Typewriter
+            options={{
+              strings: [
+                'Backend Developer',
+                'Fullstack Developer',
+                'Flutter Developer',
+              ],
+              autoStart: true,
+              loop: true,
+              delay: 75,
+              deleteSpeed: 50,
+            }}
+          />
+        </div>
 
-            {/* TOMBOL AKSI */}
-            <div className="home-text flex flex-wrap items-center justify-center md:justify-start gap-4">
+        {/* Bio */}
+        <p className="home-anim text-base sm:text-lg text-gray-600 dark:text-[#9ca3af] leading-relaxed max-w-2xl mb-8">
+          Fresh graduate D3 Teknik Informatika (IPK 3,6/4,00) dengan pengalaman magang backend serta proyek aplikasi backend dan mobile.
+        </p>
 
-
-              <Link
-                to="/resume"
-                className="bg-white dark:bg-gray-800 dark:border-gray-600 text-blue-600 dark:text-blue-400 border border-blue-600 px-8 py-3 rounded-full font-medium hover:bg-blue-50 dark:hover:bg-gray-700 transition shadow-sm hover:-translate-y-1"
-              >
-                Resume
-              </Link>
-
-              <a
-                href="https://github.com/RendiSkuy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-gray-900 text-white px-8 py-3 rounded-full font-medium hover:bg-gray-800 transition shadow-sm flex items-center gap-2 hover:-translate-y-1"
-              >
-                GitHub
-              </a>
-            </div>
-          </div>
-
-          {/* BAGIAN FOTO */}
-          <div
-            ref={photoRef}
-            className="w-full md:w-1/2 flex justify-center items-center mt-10 md:mt-0"
+        {/* Action Buttons */}
+        <div className="home-anim flex flex-wrap items-center gap-4">
+          <Link
+            to="/projects"
+            className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5 inline-flex items-center gap-2"
           >
-            {/* Ukuran diperbesar di sini */}
-            <div className="relative w-64 h-80 sm:w-72 sm:h-96 md:w-[28rem] md:h-[32rem]">
-              {/* Blur background */}
-              <div className="absolute inset-0 bg-blue-500 rounded-3xl blur-xl opacity-10 animate-pulse"></div>
+            <span>View Projects</span>
+            <FaArrowRight className="text-xs" />
+          </Link>
 
-              <div className="floating-photo w-full h-full relative rounded-3xl shadow-2xl overflow-hidden flex items-center justify-center group">
-                <img
-                  src={profileImg}
-                  alt="Foto Rendi"
-                  className="w-full h-full object-cover opacity-90 transition-all duration-700 ease-in-out grayscale group-hover:grayscale-0 scale-[1.05] group-hover:scale-110"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: ABOUT TEASER */}
-      <section className="teaser-about-section py-24 bg-white dark:bg-gray-900 px-6">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-16">
-          {/* BAGIAN FOTO DENGAN ANIMASI YANG SAMA */}
-          <div className="w-full md:w-5/12 teaser-about-item flex justify-center">
-            {/* Container relatif untuk efek blur dan ukuran */}
-            <div className="relative w-72 h-[18rem] md:w-[28rem] md:h-[28rem]">
-              {/* Blur background - Efek pulse yang sama dengan Section 1 */}
-              <div className="absolute inset-0 bg-blue-500 rounded-3xl blur-xl opacity-10 animate-pulse"></div>
-
-              {/* Photo Wrapper dengan class floating-photo */}
-              <div className="floating-photo w-full h-full relative rounded-3xl shadow-2xl overflow-hidden flex items-center justify-center group">
-                <img
-                  src={profileImg}
-                  alt="Sekilas Rendi"
-                  className="w-full h-full object-cover opacity-90 transition-all duration-700 ease-in-out grayscale group-hover:grayscale-0 scale-[1.05] group-hover:scale-110"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* KONTEN TEKS */}
-          <div className="teaser-about-item w-full md:w-7/12 text-center md:text-left">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              Sekilas Tentang Saya
-            </h2>
-            <div className="w-16 h-1 bg-blue-600 mx-auto md:mx-0 rounded-full mb-8"></div>
-            <p className="text-gray-600 dark:text-gray-300 text-lg mb-6 leading-relaxed">
-              Perkenalan singkat tentang saya dalam perjalanan saya di dunia
-              teknologi dan tech stack apa yang saya kuasai sekarang.
-            </p>
-            <Link
-              to="/about"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-semibold rounded-full hover:bg-blue-100 dark:hover:bg-blue-900/50 transition"
-            >
-              Learn More Tentang Saya &rarr;
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: PROJECTS TEASER */}
-      <section className="teaser-projects-section py-24 bg-gray-50 dark:bg-gray-950 px-6">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row-reverse items-center gap-16">
-          <div className="w-full md:w-5/12 mx-auto md:mx-0 teaser-projects-item">
-            <div className="relative rounded-3xl overflow-hidden shadow-lg aspect-video bg-gray-200 border border-gray-100 flex items-center justify-center">
-              <img
-                src={projectImg}
-                alt="Proyek Rendi"
-                className="w-full h-full object-cover opacity-80"
-              />
-            </div>
-          </div>
-          <div className="teaser-projects-item w-full md:w-7/12 text-center md:text-left">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              Projects
-            </h2>
-            <div className="w-16 h-1 bg-blue-600 mx-auto md:mx-0 rounded-full mb-8"></div>
-            <p className="text-gray-600 dark:text-gray-300 text-lg mb-10 leading-relaxed">
-              Lihat Project apa saja yang sudah saya buat, mulai dari aplikasi
-              mobile, sistem informasi, hingga infrastruktur backend.
-            </p>
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-semibold rounded-full hover:bg-blue-100 dark:hover:bg-blue-900/50 transition"
-            >
-              Jelajahi Proyek Saya &rarr;
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: CONTACT TEASER */}
-      <section className="teaser-contact-section py-16 bg-white dark:bg-gray-900 px-6">
-        <div className="teaser-contact-item max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="text-center md:text-left">
-            <h2 className="text-xl md:text-3xl font-bold text-gray-900 dark:text-white">
-              Mari Berkolaborasi
-            </h2>
-            <p className="text-gray-500 dark:text-gray-400 mt-2 text-lg">
-              Tertarik bekerja sama? Kirim pesan sekarang.
-            </p>
-          </div>
           <Link
             to="/contact"
-            className="px-8 py-3 bg-gray-900 text-white font-bold rounded-full hover:bg-blue-600 transition shadow-md"
+            className="px-6 py-3 rounded-xl border border-gray-300 dark:border-[#1f2937] bg-white dark:bg-[#111318] text-gray-800 dark:text-[#f5f5f5] hover:border-blue-500 font-semibold text-sm shadow-sm hover:shadow transition-all duration-200 hover:-translate-y-0.5"
           >
-            Hubungi Saya &rarr;
+            Contact
           </Link>
+        </div>
+      </section>
+
+      {/* ===== SKILLS SECTION ===== */}
+      <section className="home-card">
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-[#f5f5f5] tracking-tight">
+              Skills
+            </h2>
+            <p className="text-sm text-gray-500 dark:text-[#9ca3af] mt-1">
+              Teknologi dan tools yang sering saya gunakan dalam pengembangan perangkat lunak.
+            </p>
+          </div>
+        </div>
+
+        {/* 6 columns on desktop, 4 on mobile */}
+        <div className="grid grid-cols-4 sm:grid-cols-6 gap-3 sm:gap-4">
+          {skillsList.map((skill) => (
+            <div
+              key={skill.name}
+              className="rounded-2xl border border-gray-200 dark:border-[#1f2937] bg-white dark:bg-[#111318] p-4 flex flex-col items-center justify-center gap-2 hover:-translate-y-1 hover:shadow-md hover:border-blue-500/40 transition-all duration-200 group relative"
+              title={skill.name}
+            >
+              <div className="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-110">
+                {skill.icon}
+              </div>
+              <span className="text-[11px] sm:text-xs font-medium text-gray-600 dark:text-[#9ca3af] group-hover:text-blue-600 dark:group-hover:text-blue-400 text-center truncate w-full">
+                {skill.name}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ===== JOURNEY SECTION ===== */}
+      <section className="home-card space-y-6">
+        <div>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-[#f5f5f5] tracking-tight">
+            Journey
+          </h2>
+          <p className="text-sm text-gray-500 dark:text-[#9ca3af] mt-1">
+            Jelajahi halaman profil, karya proyek, dan rangkuman keahlian saya.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {journeyCards.map((card) => (
+            <Link
+              key={card.title}
+              to={card.to}
+              className="rounded-2xl border border-gray-200 dark:border-[#1f2937] bg-white dark:bg-[#111318] p-6 flex flex-col justify-between hover:-translate-y-1 hover:shadow-lg hover:border-blue-500/40 transition-all duration-200 group"
+            >
+              <div>
+                <div className="p-3 rounded-xl bg-gray-100 dark:bg-[#161922] w-fit mb-4 group-hover:scale-110 transition-transform">
+                  {card.icon}
+                </div>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-[#f5f5f5] group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mb-2">
+                  {card.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-gray-600 dark:text-[#9ca3af] leading-relaxed">
+                  {card.description}
+                </p>
+              </div>
+
+              <div className="mt-6 flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-transform">
+                <span>Pelajari lebih lanjut</span>
+                <FaArrowRight className="text-[10px]" />
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
     </div>

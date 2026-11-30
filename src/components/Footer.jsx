@@ -32,18 +32,18 @@ const socialLinks = [
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-900 dark:bg-gray-950 border-t border-gray-700 dark:border-gray-800">
-      <div className="max-w-6xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
+    <footer className="mt-auto border-t border-gray-200 dark:border-[#1f2937] bg-white/50 dark:bg-[#0f0f10]/50 backdrop-blur-sm">
+      <div className="max-w-[900px] mx-auto px-4 sm:px-6 md:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 dark:text-[#9ca3af]">
 
         {/* Left: Credit */}
         <p className="text-center sm:text-left leading-relaxed">
           Designed and Developed by{' '}
-          <span className="text-white font-medium">Rendi Ripaldi</span>
+          <span className="text-gray-900 dark:text-[#f5f5f5] font-medium">Rendi Ripaldi</span>
         </p>
 
         {/* Center: Copyright */}
-        <p className="text-center text-gray-500">
-          Copyright &copy; {new Date().getFullYear()} RR
+        <p className="text-center text-gray-400 dark:text-gray-500">
+          Copyright &copy; {new Date().getFullYear()} RendiSkuy
         </p>
 
         {/* Right: Social Icons */}
@@ -55,7 +55,7 @@ const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={s.label}
-              className="text-gray-400 hover:text-white transition-colors duration-200"
+              className="text-gray-500 dark:text-[#9ca3af] hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200"
             >
               {s.icon}
             </a>
