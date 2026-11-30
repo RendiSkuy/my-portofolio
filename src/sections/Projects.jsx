@@ -11,7 +11,7 @@ import bankSampahImg from '../assets/Web-bank-sampah.jpeg';
 import gudangProImg from '../assets/aplikasi-mobile-gudang-pro.jpg';
 import myDailyKosImg from '../assets/Mydailykos.png';
 import amandaImg from '../assets/amanda.png';
-import turuImg from '../assets/semua-project.jpg';
+import turuImg from '../assets/Turu-app.png';
 
 const projectsData = [
   {

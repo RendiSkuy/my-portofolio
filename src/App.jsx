@@ -12,8 +12,6 @@ import Dashboard from './sections/Dashboard';
 import Achievements from './sections/Achievements';
 import Projects from './sections/Projects';
 import Resume from './sections/Resume';
-import Links from './sections/Links';
-import Guestbook from './sections/Guestbook';
 import Contact from './sections/Contact';
 
 function App() {
@@ -45,8 +43,6 @@ function App() {
                 <Route path="/achievements" element={<Achievements />} />
                 <Route path="/projects" element={<Projects />} />
                 <Route path="/resume" element={<Resume />} />
-                <Route path="/links" element={<Links />} />
-                <Route path="/guestbook" element={<Guestbook />} />
                 <Route path="/contact" element={<Contact />} />
               </Routes>
             </div>

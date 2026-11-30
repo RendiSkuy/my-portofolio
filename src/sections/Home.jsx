@@ -8,6 +8,7 @@ import {
   FaThLarge,
   FaArrowRight,
   FaServer,
+  FaMicrosoft,
 } from 'react-icons/fa';
 import {
   SiNodedotjs,
@@ -22,6 +23,11 @@ import {
   SiGithub,
   SiPostman,
   SiN8N,
+  SiJavascript,
+  SiTypescript,
+  SiPython,
+  SiPhp,
+  SiGraphql,
 } from 'react-icons/si';
 import { VscVscode } from 'react-icons/vsc';
 
@@ -42,6 +48,36 @@ const skillsList = [
   { name: 'Postman', icon: <SiPostman className="text-[#FF6C37]" /> },
   { name: 'n8n', icon: <SiN8N className="text-[#FF6D5B]" /> },
   { name: 'VS Code', icon: <VscVscode className="text-[#007ACC]" /> },
+];
+
+const languagesAndDatabases = [
+  { name: 'Dart', icon: <SiDart className="text-[#0175C2]" /> },
+  { name: 'JavaScript', icon: <SiJavascript className="text-[#F7DF1E]" /> },
+  { name: 'TypeScript', icon: <SiTypescript className="text-[#3178C6]" /> },
+  { name: 'Python', icon: <SiPython className="text-[#3776AB]" /> },
+  { name: 'PHP', icon: <SiPhp className="text-[#777BB4]" /> },
+  { name: 'MySQL', icon: <SiMysql className="text-[#4479A1]" /> },
+  { name: 'PostgreSQL', icon: <SiPostgresql className="text-[#4169E1]" /> },
+  { name: 'Firebase Firestore', icon: <SiFirebase className="text-[#FFCA28]" /> },
+];
+
+const frameworksAndTools = [
+  { name: 'Flutter', icon: <SiFlutter className="text-[#02569B]" /> },
+  { name: 'Node.js', icon: <SiNodedotjs className="text-[#339933]" /> },
+  { name: 'Express.js', icon: <SiExpress className="text-gray-800 dark:text-gray-200" /> },
+  { name: 'Laravel', icon: <SiLaravel className="text-[#FF2D20]" /> },
+  { name: 'REST API', icon: <FaServer className="text-blue-500" /> },
+  { name: 'GraphQL', icon: <SiGraphql className="text-[#E10098]" /> },
+  { name: 'Prisma ORM', icon: <SiPrisma className="text-gray-800 dark:text-gray-200" /> },
+  { name: 'Git / GitHub', icon: <SiGithub className="text-gray-900 dark:text-white" /> },
+  { name: 'n8n', icon: <SiN8N className="text-[#FF6D5B]" /> },
+  { name: 'Postman', icon: <SiPostman className="text-[#FF6C37]" /> },
+  { name: 'MS Office', icon: <FaMicrosoft className="text-[#D83B01]" /> },
+];
+
+const techGroups = [
+  { title: 'Languages & Databases', items: languagesAndDatabases },
+  { title: 'Frameworks & Tools', items: frameworksAndTools },
 ];
 
 const journeyCards = [
@@ -156,6 +192,31 @@ const Home = () => {
               <span className="text-[11px] sm:text-xs font-medium text-gray-600 dark:text-[#9ca3af] group-hover:text-blue-600 dark:group-hover:text-blue-400 text-center truncate w-full">
                 {skill.name}
               </span>
+            </div>
+          ))}
+        </div>
+
+        {/* Tech Groups */}
+        <div className="mt-4 space-y-4">
+          {techGroups.map((group) => (
+            <div
+              key={group.title}
+              className="rounded-2xl border border-gray-200 dark:border-[#1f2937] bg-white dark:bg-[#111318] p-6 space-y-4"
+            >
+              <h3 className="text-xs font-bold text-gray-400 dark:text-[#9ca3af] uppercase tracking-wider">
+                {group.title}
+              </h3>
+              <div className="flex flex-wrap gap-2.5">
+                {group.items.map((item) => (
+                  <div
+                    key={item.name}
+                    className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-[#1f2937] bg-gray-50 dark:bg-[#161922] text-xs font-semibold text-gray-700 dark:text-[#f5f5f5] hover:border-blue-500 transition-colors"
+                  >
+                    <span className="text-base">{item.icon}</span>
+                    <span>{item.name}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           ))}
         </div>

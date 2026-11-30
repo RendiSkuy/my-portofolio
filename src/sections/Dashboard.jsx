@@ -125,8 +125,18 @@ const Dashboard = () => {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2 text-xs font-medium text-gray-500 dark:text-[#9ca3af] mb-3">
-                  <FaBriefcase className="text-blue-500" />
+                <div className="flex items-center gap-3 text-xs font-medium text-gray-500 dark:text-[#9ca3af] mb-3">
+                  {item.logo ? (
+                    <div className="w-14 h-14 shrink-0 rounded-xl border border-gray-200 dark:border-[#1f2937] bg-white dark:bg-gray-800 p-1.5 flex items-center justify-center">
+                      <img
+                        src={item.logo}
+                        alt={item.company}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                  ) : (
+                    <FaBriefcase className="text-blue-500" />
+                  )}
                   <span>{item.company}</span>
                 </div>
 

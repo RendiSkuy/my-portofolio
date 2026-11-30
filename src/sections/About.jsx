@@ -1,39 +1,42 @@
 import React, { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
-import { initAboutAnimations } from '../utils/aboutAnimations';
-
 import {
-  SiFlutter,
-  SiDart,
-  SiFirebase,
-  SiNodedotjs,
-  SiPython,
-  SiPhp,
-  SiJavascript,
-  SiTypescript,
-  SiMysql,
-  SiPostgresql,
-  SiGraphql,
-  SiN8N,
-  SiPostman,
-  SiGithub,
-  SiPrisma,
-  SiExpress,
-} from 'react-icons/si';
-import { VscVscode } from 'react-icons/vsc';
-import {
-  FaCode,
-  FaMobile,
-  FaServer,
-  FaDatabase,
   FaUser,
+  FaBriefcase,
+  FaGraduationCap,
+  FaCalendarAlt,
 } from 'react-icons/fa';
+import { initAboutAnimations } from '../utils/aboutAnimations';
+import { experience } from '../data/experience';
 import profileImg from '../assets/rendi.jpeg';
-import bankSampahImg from '../assets/Web-bank-sampah.jpeg';
-import gudangProImg from '../assets/aplikasi-mobile-gudang-pro.jpg';
-import myDailyKosImg from '../assets/Mydailykos.png';
-import turuImg from '../assets/semua-project.jpg';
-import amandaImg from '../assets/amanda.png';
+import ulbiLogo from '../assets/ulbi2.png';
+import smanLogo from '../assets/Sman2.jpg';
+
+const softSkills = [
+  'Attention to Detail',
+  'Structured',
+  'Administrative Discipline',
+  'Problem Solving',
+  'Team Collaboration',
+  'Fast Learner',
+];
+
+const education = [
+  {
+    title: 'D3 Teknik Informatika',
+    badge: 'Lulus 2026',
+    institution: 'Universitas Logistik dan Bisnis Internasional, Bandung',
+    body: 'IPK 3,6/4,00',
+    logo: ulbiLogo,
+  },
+  {
+    title: 'SMA Negeri 2 Garut',
+    badge: 'Lulus 2023',
+    institution: 'SMA Negeri 2 Garut, Kab. Garut',
+    body: 'Jurusan IPS',
+    logo: smanLogo,
+  },
+];
 
 const About = () => {
   const aboutRef = useRef(null);
@@ -46,87 +49,9 @@ const About = () => {
     { scope: aboutRef },
   );
 
-  const languages = [
-    { name: 'Dart', icon: <SiDart className="text-[#0175C2]" /> },
-    { name: 'Flutter', icon: <SiFlutter className="text-[#02569B]" /> },
-    { name: 'JavaScript', icon: <SiJavascript className="text-[#F7DF1E]" /> },
-    { name: 'TypeScript', icon: <SiTypescript className="text-[#3178C6]" /> },
-    { name: 'Python', icon: <SiPython className="text-[#3776AB]" /> },
-    { name: 'PHP', icon: <SiPhp className="text-[#777BB4]" /> },
-    { name: 'MySQL', icon: <SiMysql className="text-[#4479A1]" /> },
-    { name: 'PostgreSQL', icon: <SiPostgresql className="text-[#4169E1]" /> },
-    { name: 'Firebase Firestore', icon: <SiFirebase className="text-[#FFCA28]" /> },
-    { name: 'GraphQL', icon: <SiGraphql className="text-[#E10098]" /> },
-    { name: 'Prisma ORM', icon: <SiPrisma className="text-gray-800 dark:text-gray-200" /> },
-  ];
-
-  const tools = [
-    { name: 'Flutter', icon: <SiFlutter className="text-[#02569B]" /> },
-    { name: 'Dart', icon: <SiDart className="text-[#0175C2]" /> },
-    { name: 'Node.js', icon: <SiNodedotjs className="text-[#339933]" /> },
-    { name: 'Express.js', icon: <SiExpress className="text-gray-800 dark:text-gray-200" /> },
-    { name: 'Laravel', icon: <SiPhp className="text-[#FF2D20]" /> },
-    { name: 'Prisma ORM', icon: <SiPrisma className="text-gray-800 dark:text-gray-200" /> },
-    { name: 'Firebase', icon: <SiFirebase className="text-[#FFCA28]" /> },
-    { name: 'Git / GitHub', icon: <SiGithub className="text-gray-900 dark:text-white" /> },
-    { name: 'n8n', icon: <SiN8N className="text-[#FF6D5B]" /> },
-    { name: 'REST API & GraphQL', icon: <SiGraphql className="text-[#E10098]" /> },
-    { name: 'Postman', icon: <SiPostman className="text-[#FF6C37]" /> },
-    { name: 'MS Office', icon: <VscVscode className="text-[#007ACC]" /> },
-  ];
-
-  const experiences = [
-    {
-      icon: <FaCode className="text-white text-base" />,
-      color: 'bg-blue-600',
-      role: 'Backend Developer',
-      project: 'Point-Based Waste Bank Web System',
-      image: bankSampahImg,
-      stack: ['PHP', 'Laravel', 'Filament', 'MySQL'],
-      description:
-        'Sep 2024 - Feb 2025 | Proyek akademik kelompok\n\nMembangun modul CRUD anggota, transaksi, dan laporan; mengintegrasikan dashboard admin real-time terpusat; mengelola database MySQL hingga deployment server lokal.',
-    },
-    {
-      icon: <FaDatabase className="text-white text-base" />,
-      color: 'bg-purple-600',
-      role: 'Backend Developer',
-      project: 'Gudang Pro — Warehouse Management System',
-      image: gudangProImg,
-      stack: ['Node.js', 'REST API', 'Flutter', 'MySQL'],
-      description:
-        'Jun 2025 - Agu 2025 | Proyek akademik kelompok\n\nMembangun REST API backend untuk sinkronisasi stok real-time antara web dan mobile, termasuk pelacakan inventaris, laporan barang masuk/keluar, dan notifikasi.',
-    },
-    {
-      icon: <FaMobile className="text-white text-base" />,
-      color: 'bg-orange-500',
-      role: 'Fullstack Developer',
-      project: 'My Daily Kos — Boarding House Finance App',
-      image: myDailyKosImg,
-      stack: ['Flutter', 'Firebase', 'OCR', 'n8n'],
-      description:
-        'Sep 2025 - Feb 2026 | Proyek akademik individu\n\nMembangun aplikasi mobile keuangan harian anak kos dengan data Firebase terstruktur, pemindaian kwitansi otomatis via OCR + n8n, serta grafik pengeluaran bulanan.',
-    },
-    {
-      icon: <FaServer className="text-white text-base" />,
-      color: 'bg-teal-600',
-      role: 'Backend Developer Intern',
-      project: 'Amanda Mart B2B Portal',
-      image: amandaImg,
-      stack: ['Laravel', 'PostgreSQL', '2FA'],
-      description:
-        'Mar 2026 - Mei 2026 | PT Sapta Muda Berkarya (Stara Digital Partner)\n\nMengerjakan backend portal klien dengan Laravel dan PostgreSQL. Mengimplementasikan two-factor authentication serta merancang dan mengoptimalkan skema database agar data konsisten dan mudah ditelusuri, dengan pendampingan mentor.',
-    },
-    {
-      icon: <FaMobile className="text-white text-base" />,
-      color: 'bg-indigo-600',
-      role: 'Fullstack Developer (Frontend & Backend)',
-      project: 'T.U.R.U App — Sleep Risk Screening',
-      image: turuImg,
-      stack: ['Flutter', 'Node.js', 'TypeScript', 'PostgreSQL', 'Python', 'Gemini API'],
-      description:
-        'Mei 2026 - Agu 2026 | Proyek akademik individu\n\nMembangun aplikasi mobile skrining risiko tidur dengan Flutter, REST API Node.js/Express, PostgreSQL dan Prisma, mikroservis Python K-Nearest Neighbor, chatbot edukasi Gemini, serta unduhan laporan PDF.',
-    },
-  ];
+  const internships = experience.filter((item) =>
+    item.role.toLowerCase().includes('intern')
+  );
 
   return (
     <div ref={aboutRef} className="space-y-12">
@@ -145,172 +70,51 @@ const About = () => {
         </p>
       </div>
 
-      {/* Bio & Stats Card */}
-      <div className="about-item rounded-2xl border border-gray-200 dark:border-[#1f2937] bg-white dark:bg-[#111318] p-6 sm:p-8 hover:-translate-y-1 hover:shadow-lg transition-all duration-200">
-        <div className="flex flex-col md:flex-row gap-8 items-center">
-          {/* Avatar Photo */}
-          <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden flex-shrink-0 ring-2 ring-gray-200 dark:ring-[#1f2937] shadow-md">
-            <img
-              src={profileImg}
-              alt="Rendi Ripaldi"
-              className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
-            />
-          </div>
+      <div className="space-y-6">
+        {/* Bio & Stats Card */}
+        <div className="about-item rounded-2xl border border-gray-200 dark:border-[#1f2937] bg-white dark:bg-[#111318] p-6 sm:p-8 hover:-translate-y-1 hover:shadow-lg transition-all duration-200">
+          <div className="flex flex-col md:flex-row gap-8 items-center">
+            {/* Avatar Photo */}
+            <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden flex-shrink-0 ring-2 ring-gray-200 dark:ring-[#1f2937] shadow-md">
+              <img
+                src={profileImg}
+                alt="Rendi Ripaldi"
+                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+              />
+            </div>
 
-          {/* Bio text */}
-          <div className="space-y-4">
-            <p className="text-gray-700 dark:text-[#f5f5f5] leading-relaxed text-sm sm:text-base">
-              Fresh graduate D3 Teknik Informatika dengan IPK 3,6/4,00. Berfokus pada pengembangan backend, aplikasi mobile, pengelolaan database, dan otomasi alur kerja. Berpengalaman lewat magang dan proyek akademik menggunakan Laravel, PostgreSQL, REST API, Flutter, otomasi OCR, serta integrasi machine learning. Terbuka untuk peluang Backend, Fullstack, maupun Flutter Developer tingkat junior.
-            </p>
+            {/* Bio text */}
+            <div className="space-y-4">
+              <p className="text-gray-700 dark:text-[#f5f5f5] leading-relaxed text-sm sm:text-base">
+                Fresh graduate D3 Teknik Informatika dengan IPK 3,6/4,00 yang berfokus membangun sistem backend yang andal dan aplikasi mobile yang fungsional. Berpengalaman melalui magang sebagai Backend Developer serta berbagai proyek akademik, dengan teknologi seperti Laravel, PostgreSQL, REST API, dan Flutter. Tertarik pada otomasi alur kerja, mulai dari pemrosesan dokumen dengan OCR hingga integrasi machine learning. Saat ini terbuka untuk peluang sebagai Backend Developer, Fullstack Developer, atau Flutter Developer tingkat junior.
+              </p>
 
-            {/* Stats */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-              <div className="p-3 rounded-xl border border-gray-100 dark:border-[#1f2937] bg-gray-50 dark:bg-[#161922] text-center">
-                <p className="text-xl font-extrabold text-blue-600 dark:text-blue-400">4</p>
-                <p className="text-[11px] text-gray-500 dark:text-[#9ca3af] mt-0.5">Proyek CV</p>
-              </div>
-              <div className="p-3 rounded-xl border border-gray-100 dark:border-[#1f2937] bg-gray-50 dark:bg-[#161922] text-center">
-                <p className="text-xl font-extrabold text-blue-600 dark:text-blue-400">3.6/4.0</p>
-                <p className="text-[11px] text-gray-500 dark:text-[#9ca3af] mt-0.5">IPK</p>
-              </div>
-              <div className="p-3 rounded-xl border border-gray-100 dark:border-[#1f2937] bg-gray-50 dark:bg-[#161922] text-center">
-                <p className="text-sm font-bold text-gray-900 dark:text-[#f5f5f5]">D3</p>
-                <p className="text-[11px] text-gray-500 dark:text-[#9ca3af] mt-0.5">Teknik Informatika</p>
-              </div>
-              <div className="p-3 rounded-xl border border-gray-100 dark:border-[#1f2937] bg-gray-50 dark:bg-[#161922] text-center">
-                <p className="text-sm font-bold text-gray-900 dark:text-[#f5f5f5]">2026</p>
-                <p className="text-[11px] text-gray-500 dark:text-[#9ca3af] mt-0.5">Lulus</p>
+              {/* Stats */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                <div className="p-3 rounded-xl border border-gray-100 dark:border-[#1f2937] bg-gray-50 dark:bg-[#161922] text-center">
+                  <p className="text-xl font-extrabold text-blue-600 dark:text-blue-400">3.6/4.0</p>
+                  <p className="text-[11px] text-gray-500 dark:text-[#9ca3af] mt-0.5">IPK</p>
+                </div>
+                <div className="p-3 rounded-xl border border-gray-100 dark:border-[#1f2937] bg-gray-50 dark:bg-[#161922] text-center">
+                  <p className="text-sm font-bold text-gray-900 dark:text-[#f5f5f5]">D3</p>
+                  <p className="text-[11px] text-gray-500 dark:text-[#9ca3af] mt-0.5">Teknik Informatika</p>
+                </div>
+                <div className="p-3 rounded-xl border border-gray-100 dark:border-[#1f2937] bg-gray-50 dark:bg-[#161922] text-center">
+                  <p className="text-sm font-bold text-gray-900 dark:text-[#f5f5f5]">2026</p>
+                  <p className="text-[11px] text-gray-500 dark:text-[#9ca3af] mt-0.5">Lulus</p>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Experience Section */}
-      <div className="space-y-6">
-        <div>
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-[#f5f5f5] tracking-tight">
-            Experience
-          </h2>
-          <p className="text-sm text-gray-500 dark:text-[#9ca3af] mt-1">
-            Pengalaman magang dan proyek akademik yang telah dikerjakan.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {experiences.map((item, index) => (
-            <div
-              key={index}
-              className="journey-card rounded-2xl border border-gray-200 dark:border-[#1f2937] bg-white dark:bg-[#111318] overflow-hidden flex flex-col justify-between hover:-translate-y-1 hover:shadow-lg transition-all duration-200 group"
-            >
-              <div>
-                {/* Header */}
-                <div className={`${item.color} px-5 py-3.5 flex items-center gap-3`}>
-                  <div className="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center">
-                    {item.icon}
-                  </div>
-                  <div>
-                    <p className="text-white/80 text-[10px] font-semibold uppercase tracking-wider">
-                      {item.role}
-                    </p>
-                    <p className="text-white font-bold text-sm sm:text-base leading-snug">
-                      {item.project}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Project Image */}
-                <div className="w-full h-44 bg-gray-100 dark:bg-[#161922] flex items-center justify-center overflow-hidden">
-                  <img
-                    src={item.image}
-                    alt={item.project}
-                    className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500 grayscale group-hover:grayscale-0"
-                  />
-                </div>
-
-                {/* Card Content */}
-                <div className="p-5">
-                  <div className="flex flex-wrap gap-1.5 mb-3">
-                    {item.stack.map((tech, i) => (
-                      <span
-                        key={i}
-                        className="text-[10px] font-semibold bg-gray-100 dark:bg-[#161922] text-gray-600 dark:text-[#9ca3af] px-2.5 py-1 rounded-md border border-gray-200/60 dark:border-[#1f2937]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <p className="text-gray-600 dark:text-[#9ca3af] text-xs sm:text-sm leading-relaxed border-l-2 border-blue-500 pl-3 whitespace-pre-line">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Tech Stack Section */}
-      <div className="space-y-6">
-        <div>
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-[#f5f5f5] tracking-tight">
-            Tech Stack & Soft Skills
-          </h2>
-          <p className="text-sm text-gray-500 dark:text-[#9ca3af] mt-1">
-            Bahasa pemrograman, basis data, perkakas kerja, serta kemampuan interpersonal.
-          </p>
-        </div>
-
-        {/* Languages & Databases */}
-        <div className="rounded-2xl border border-gray-200 dark:border-[#1f2937] bg-white dark:bg-[#111318] p-6 space-y-4">
-          <h3 className="text-xs font-bold text-gray-400 dark:text-[#9ca3af] uppercase tracking-wider">
-            Languages & Databases
-          </h3>
-          <div className="flex flex-wrap gap-2.5">
-            {languages.map((item, index) => (
-              <div
-                key={index}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-[#1f2937] bg-gray-50 dark:bg-[#161922] text-xs font-semibold text-gray-700 dark:text-[#f5f5f5] hover:border-blue-500 transition-colors"
-              >
-                <span className="text-base">{item.icon}</span>
-                <span>{item.name}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Frameworks & Tools */}
-        <div className="rounded-2xl border border-gray-200 dark:border-[#1f2937] bg-white dark:bg-[#111318] p-6 space-y-4">
-          <h3 className="text-xs font-bold text-gray-400 dark:text-[#9ca3af] uppercase tracking-wider">
-            Frameworks & Tools
-          </h3>
-          <div className="flex flex-wrap gap-2.5">
-            {tools.map((item, index) => (
-              <div
-                key={index}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-[#1f2937] bg-gray-50 dark:bg-[#161922] text-xs font-semibold text-gray-700 dark:text-[#f5f5f5] hover:border-blue-500 transition-colors"
-              >
-                <span className="text-base">{item.icon}</span>
-                <span>{item.name}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Soft Skills */}
-        <div className="rounded-2xl border border-gray-200 dark:border-[#1f2937] bg-white dark:bg-[#111318] p-6 space-y-4">
-          <h3 className="text-xs font-bold text-gray-400 dark:text-[#9ca3af] uppercase tracking-wider">
+        {/* Soft Skills Card */}
+        <div className="about-item rounded-2xl border border-gray-200 dark:border-[#1f2937] bg-white dark:bg-[#111318] p-6 space-y-4">
+          <h2 className="text-xs font-bold text-gray-400 dark:text-[#9ca3af] uppercase tracking-wider">
             Soft Skills
-          </h3>
+          </h2>
           <div className="flex flex-wrap gap-2">
-            {[
-              'Attention to Detail',
-              'Structured',
-              'Administrative Discipline',
-              'Problem Solving',
-              'Team Collaboration',
-              'Fast Learner',
-            ].map((skill) => (
+            {softSkills.map((skill) => (
               <span
                 key={skill}
                 className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gray-100 dark:bg-[#161922] text-gray-700 dark:text-[#f5f5f5] border border-gray-200/60 dark:border-[#1f2937]"
@@ -319,6 +123,123 @@ const About = () => {
               </span>
             ))}
           </div>
+        </div>
+      </div>
+
+      {/* Pendidikan Section */}
+      <div className="space-y-6">
+        <div>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-[#f5f5f5] tracking-tight">
+            Pendidikan
+          </h2>
+          <p className="text-sm text-gray-500 dark:text-[#9ca3af] mt-1">
+            Riwayat pendidikan formal.
+          </p>
+        </div>
+
+        <div className="relative border-l-2 border-blue-500/30 ml-3 sm:ml-4 space-y-6">
+          {education.map((item) => (
+            <div key={item.title} className="about-item relative pl-6 sm:pl-7 group">
+              {/* Bullet */}
+              <div className="absolute -left-[7px] top-2 w-3 h-3 rounded-full bg-blue-600 ring-4 ring-white dark:ring-[#0a0a0a] group-hover:scale-125 transition-transform" />
+
+              <div className="rounded-2xl border border-gray-200 dark:border-[#1f2937] bg-white dark:bg-[#111318] p-5 sm:p-6 hover:-translate-y-1 hover:shadow-lg hover:border-blue-500/40 transition-all duration-200">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-[#f5f5f5]">
+                    {item.title}
+                  </h3>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
+                    <FaCalendarAlt className="text-[10px]" />
+                    {item.badge}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-3 text-xs font-medium text-gray-500 dark:text-[#9ca3af] mb-3">
+                  {item.logo ? (
+                    <div className="w-14 h-14 shrink-0 rounded-xl border border-gray-200 dark:border-[#1f2937] bg-white dark:bg-gray-800 p-1.5 flex items-center justify-center">
+                      <img
+                        src={item.logo}
+                        alt={item.institution}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                  ) : (
+                    <FaGraduationCap className="text-blue-500" />
+                  )}
+                  <span>{item.institution}</span>
+                </div>
+
+                <p className="text-xs sm:text-sm text-gray-600 dark:text-[#9ca3af] leading-relaxed">
+                  {item.body}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Pengalaman Magang Section */}
+      <div className="space-y-6">
+        <div>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-[#f5f5f5] tracking-tight">
+            Pengalaman Magang
+          </h2>
+          <p className="text-sm text-gray-500 dark:text-[#9ca3af] mt-1">
+            Pengalaman kerja profesional di bidang pengembangan perangkat lunak.
+          </p>
+        </div>
+
+        <div className="relative border-l-2 border-blue-500/30 ml-3 sm:ml-4 space-y-6">
+          {internships.map((item) => (
+            <div key={item.id} className="about-item relative pl-6 sm:pl-7 group">
+              {/* Bullet */}
+              <div className="absolute -left-[7px] top-2 w-3 h-3 rounded-full bg-blue-600 ring-4 ring-white dark:ring-[#0a0a0a] group-hover:scale-125 transition-transform" />
+
+              <div className="rounded-2xl border border-gray-200 dark:border-[#1f2937] bg-white dark:bg-[#111318] p-5 sm:p-6 hover:-translate-y-1 hover:shadow-lg hover:border-blue-500/40 transition-all duration-200">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-[#f5f5f5]">
+                    {item.role}
+                  </h3>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
+                    <FaCalendarAlt className="text-[10px]" />
+                    {item.period}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-3 text-xs font-medium text-gray-500 dark:text-[#9ca3af] mb-3">
+                  {item.logo ? (
+                    <div className="w-14 h-14 shrink-0 rounded-xl border border-gray-200 dark:border-[#1f2937] bg-white dark:bg-gray-800 p-1.5 flex items-center justify-center">
+                      <img
+                        src={item.logo}
+                        alt={item.company}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                  ) : (
+                    <FaBriefcase className="text-blue-500" />
+                  )}
+                  <span>{item.company}</span>
+                </div>
+
+                <p className="text-xs sm:text-sm text-gray-600 dark:text-[#9ca3af] leading-relaxed mb-4 whitespace-pre-line">
+                  {item.description}
+                </p>
+
+                {item.tags && item.tags.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-gray-100 dark:border-[#1f2937]">
+                    {item.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-[10px] font-semibold bg-gray-100 dark:bg-[#161922] text-gray-600 dark:text-[#9ca3af] px-2.5 py-0.5 rounded-md border border-gray-200/60 dark:border-[#1f2937]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>

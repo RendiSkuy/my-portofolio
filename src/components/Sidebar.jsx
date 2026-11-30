@@ -10,8 +10,6 @@ import {
   FaAward,
   FaFolder,
   FaFileAlt,
-  FaLink,
-  FaCommentDots,
   FaEnvelope,
   FaSun,
   FaMoon,
@@ -26,8 +24,6 @@ const iconMap = {
   '/achievements': FaAward,
   '/projects': FaFolder,
   '/resume': FaFileAlt,
-  '/links': FaLink,
-  '/guestbook': FaCommentDots,
   '/contact': FaEnvelope,
 };
 
@@ -107,7 +103,7 @@ const Sidebar = () => {
         <nav className="w-full flex flex-col gap-1">
           {navLinks.map((item) => {
             const isActive = location.pathname === item.to;
-            const Icon = iconMap[item.to] || FaLink;
+            const Icon = iconMap[item.to] || FaFolder;
 
             return (
               <Link
