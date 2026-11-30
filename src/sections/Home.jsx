@@ -28,6 +28,13 @@ import {
   SiPython,
   SiPhp,
   SiGraphql,
+  SiGo,
+  SiLinux,
+  SiUbuntu,
+  SiDebian,
+  SiDocker,
+  SiProxmox,
+  SiMongodb,
 } from 'react-icons/si';
 import { VscVscode } from 'react-icons/vsc';
 
@@ -38,16 +45,23 @@ const skillsList = [
   { name: 'Express.js', icon: <SiExpress className="text-gray-800 dark:text-gray-200" /> },
   { name: 'Laravel', icon: <SiLaravel className="text-[#FF2D20]" /> },
   { name: 'REST API', icon: <FaServer className="text-blue-500" /> },
+  { name: 'Go', icon: <SiGo className="text-[#00ADD8]" /> },
   { name: 'Flutter', icon: <SiFlutter className="text-[#02569B]" /> },
   { name: 'Dart', icon: <SiDart className="text-[#0175C2]" /> },
   { name: 'Firebase', icon: <SiFirebase className="text-[#FFCA28]" /> },
   { name: 'PostgreSQL', icon: <SiPostgresql className="text-[#4169E1]" /> },
   { name: 'MySQL', icon: <SiMysql className="text-[#4479A1]" /> },
+  { name: 'MongoDB', icon: <SiMongodb className="text-[#47A248]" /> },
   { name: 'Prisma ORM', icon: <SiPrisma className="text-gray-800 dark:text-gray-200" /> },
   { name: 'Git & GitHub', icon: <SiGithub className="text-gray-900 dark:text-white" /> },
   { name: 'Postman', icon: <SiPostman className="text-[#FF6C37]" /> },
   { name: 'n8n', icon: <SiN8N className="text-[#FF6D5B]" /> },
   { name: 'VS Code', icon: <VscVscode className="text-[#007ACC]" /> },
+  { name: 'Linux', icon: <SiLinux className="text-[#FCC624]" /> },
+  { name: 'Ubuntu', icon: <SiUbuntu className="text-[#E95420]" /> },
+  { name: 'Debian', icon: <SiDebian className="text-[#A80030]" /> },
+  { name: 'Docker', icon: <SiDocker className="text-[#2496ED]" /> },
+  { name: 'Proxmox', icon: <SiProxmox className="text-[#E57000]" /> },
 ];
 
 const languagesAndDatabases = [
@@ -55,9 +69,11 @@ const languagesAndDatabases = [
   { name: 'JavaScript', icon: <SiJavascript className="text-[#F7DF1E]" /> },
   { name: 'TypeScript', icon: <SiTypescript className="text-[#3178C6]" /> },
   { name: 'Python', icon: <SiPython className="text-[#3776AB]" /> },
+  { name: 'Go', icon: <SiGo className="text-[#00ADD8]" /> },
   { name: 'PHP', icon: <SiPhp className="text-[#777BB4]" /> },
   { name: 'MySQL', icon: <SiMysql className="text-[#4479A1]" /> },
   { name: 'PostgreSQL', icon: <SiPostgresql className="text-[#4169E1]" /> },
+  { name: 'MongoDB', icon: <SiMongodb className="text-[#47A248]" /> },
   { name: 'Firebase Firestore', icon: <SiFirebase className="text-[#FFCA28]" /> },
 ];
 
@@ -73,6 +89,11 @@ const frameworksAndTools = [
   { name: 'n8n', icon: <SiN8N className="text-[#FF6D5B]" /> },
   { name: 'Postman', icon: <SiPostman className="text-[#FF6C37]" /> },
   { name: 'MS Office', icon: <FaMicrosoft className="text-[#D83B01]" /> },
+  { name: 'Linux', icon: <SiLinux className="text-[#FCC624]" /> },
+  { name: 'Ubuntu', icon: <SiUbuntu className="text-[#E95420]" /> },
+  { name: 'Debian', icon: <SiDebian className="text-[#A80030]" /> },
+  { name: 'Docker', icon: <SiDocker className="text-[#2496ED]" /> },
+  { name: 'Proxmox', icon: <SiProxmox className="text-[#E57000]" /> },
 ];
 
 const techGroups = [

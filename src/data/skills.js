@@ -1,7 +1,7 @@
 export const skills = [
   {
     category: 'Backend',
-    tags: ['Node.js', 'Express.js', 'Laravel', 'REST API'],
+    tags: ['Node.js', 'Express.js', 'Laravel', 'REST API', 'Go'],
   },
   {
     category: 'Mobile',
@@ -9,11 +9,11 @@ export const skills = [
   },
   {
     category: 'Database',
-    tags: ['PostgreSQL', 'MySQL', 'Prisma ORM'],
+    tags: ['PostgreSQL', 'MySQL', 'Prisma ORM', 'MongoDB'],
   },
   {
     category: 'Tools',
-    tags: ['Git & GitHub', 'Postman', 'n8n', 'VS Code'],
+    tags: ['Git & GitHub', 'Postman', 'n8n', 'VS Code', 'Linux', 'Ubuntu', 'Debian', 'Docker', 'Proxmox'],
   },
 ];
 
